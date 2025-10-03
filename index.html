@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvalCash - Cajero Automático</title>
+    <link rel="stylesheet" href="html/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1 class="logo">EvalCash</h1>
+                <p>Sistema de Cajero Automático</p>
+            </div>
+            
+            <!-- Menú de perfil -->
+            <div class="profile-menu" id="profileMenu" style="display: none;">
+                <div class="user-info" id="userInfo">
+                    <span class="username" id="headerUsername">Usuario</span>
+                    <div class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="menu-section">
+                        <h3>Configuración de Cuenta</h3>
+                        <ul>
+                            <li id="menu-change-password">
+                                <span><i class="fas fa-key"></i> Cambiar Clave</span>
+                            </li>
+                            <li id="menu-change-email">
+                                <span><i class="fas fa-envelope"></i> Cambiar Correo</span>
+                            </li>
+                            <li id="menu-change-username">
+                                <span><i class="fas fa-user"></i> Cambiar Usuario</span>
+                            </li>
+                            <li id="menu-change-phone">
+                                <span><i class="fas fa-phone"></i> Actualizar Teléfono</span>
+                            </li>
+                            <li id="menu-change-address">
+                                <span><i class="fas fa-home"></i> Actualizar Dirección</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="messages-section">
+                        <h3>Mi Cuenta</h3>
+                        <p>Gestiona tu información personal y preferencias</p>
+                        <div class="account-quick-info">
+                            <div class="quick-info-item">
+                                <strong>Cuenta:</strong> <span id="quick-account-number"></span>
+                            </div>
+                            <div class="quick-info-item">
+                                <strong>Tipo:</strong> <span id="quick-account-type"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--  Inicio de Sesión -->
+        <div id="login-screen" class="screen active">
+            <div class="alert" id="login-alert"></div>
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" placeholder="Ingrese su usuario">
+            </div>
+            <div class="form-group">
+                <label for="password">Clave (4 dígitos)</label>
+                <div class="keypad-display" id="password-display"></div>
+                <div class="keypad">
+                    <button class="keypad-btn" data-value="1">1</button>
+                    <button class="keypad-btn" data-value="2">2</button>
+                    <button class="keypad-btn" data-value="3">3</button>
+                    <button class="keypad-btn" data-value="4">4</button>
+                    <button class="keypad-btn" data-value="5">5</button>
+                    <button class="keypad-btn" data-value="6">6</button>
+                    <button class="keypad-btn" data-value="7">7</button>
+                    <button class="keypad-btn" data-value="8">8</button>
+                    <button class="keypad-btn" data-value="9">9</button>
+                    <button class="keypad-btn" id="login-clear-btn"><i class="fas fa-undo"></i></button>
+                    <button class="keypad-btn" data-value="0">0</button>
+                    <button class="keypad-btn" id="login-backspace-btn"><i class="fas fa-backspace"></i></button>
+                </div>
+                <input type="hidden" id="password" value="">
+            </div>
+            <button id="login-btn" class="btn btn-primary">Iniciar Sesión</button>
+            <p style="text-align: center; margin-top: 20px;">
+                ¿No tiene una cuenta? <span id="go-to-register" class="link">Registrarse</span>
+            </p>
+        </div>
+        
+        <!-- Registro -->
+        <div id="register-screen" class="screen">
+            <div class="alert" id="register-alert"></div>
+            <div class="form-group">
+                <label for="reg-name">Nombre</label>
+                <input type="text" id="reg-name" placeholder="Ingrese su nombre">
+            </div>
+            <div class="form-group">
+                <label for="reg-lastname">Apellido</label>
+                <input type="text" id="reg-lastname" placeholder="Ingrese su apellido">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Correo electrónico</label>
+                <input type="email" id="reg-email" placeholder="Ingrese su correo electrónico">
+            </div>
+            <div class="form-group">
+                <label for="reg-phone">Teléfono</label>
+                <input type="tel" id="reg-phone" placeholder="Ingrese su teléfono">
+            </div>
+            <div class="form-group">
+                <label for="reg-id-type">Tipo de documento</label>
+                <select id="reg-id-type">
+                    <option value="">Seleccione un tipo</option>
+                    <option value="cedula">Cédula de Ciudadanía</option>
+                    <option value="cedula_extranjeria">Cédula de Extranjería</option>
+                    <option value="pasaporte">Pasaporte</option>
+                    <option value="documento_extranjero">Documento Extranjero</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reg-id">Número de Identificación</label>
+                <input type="text" id="reg-id" placeholder="Ingrese su identificación">
+            </div>
+            <div class="form-group">
+                <label for="reg-address">Dirección</label>
+                <input type="text" id="reg-address" placeholder="Ingrese su dirección">
+            </div>
+            <div class="form-group">
+                <label for="reg-username">Usuario</label>
+                <input type="text" id="reg-username" placeholder="Cree un nombre de usuario">
+            </div>
+            <div class="form-group">
+                <label for="reg-account-type">Tipo de cuenta</label>
+                <select id="reg-account-type">
+                    <option value="">Seleccione un tipo</option>
+                    <option value="ahorros">Cuenta de Ahorros</option>
+                    <option value="corriente">Cuenta Corriente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Clave (4 dígitos)</label>
+                <div class="keypad-display" id="reg-password-display"></div>
+                <div class="keypad">
+                    <button class="keypad-btn" data-value="1">1</button>
+                    <button class="keypad-btn" data-value="2">2</button>
+                    <button class="keypad-btn" data-value="3">3</button>
+                    <button class="keypad-btn" data-value="4">4</button>
+                    <button class="keypad-btn" data-value="5">5</button>
+                    <button class="keypad-btn" data-value="6">6</button>
+                    <button class="keypad-btn" data-value="7">7</button>
+                    <button class="keypad-btn" data-value="8">8</button>
+                    <button class="keypad-btn" data-value="9">9</button>
+                    <button class="keypad-btn" id="reg-clear-btn"><i class="fas fa-undo"></i></button>
+                    <button class="keypad-btn" data-value="0">0</button>
+                    <button class="keypad-btn" id="reg-backspace-btn"><i class="fas fa-backspace"></i></button>
+                </div>
+                <input type="hidden" id="reg-password" value="">
+            </div>
+            <button id="register-btn" class="btn btn-primary">Registrarse</button>
+            <p style="text-align: center; margin-top: 20px;">
+                ¿Ya tiene una cuenta? <span id="go-to-login" class="link">Iniciar Sesión</span>
+            </p>
+        </div>
+        
+        <!-- Transacciones -->
+        <div id="transaction-screen" class="screen">
+            <div class="account-info">
+                <h3>Bienvenido, <span id="client-name"></span></h3>
+                <div class="account-details">
+                    <div class="account-detail-item">
+                        <strong>Número de cuenta:</strong> <span id="account-number"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Tipo de cuenta:</strong> <span id="account-type"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Saldo disponible:</strong> $<span id="account-balance"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Límite de transferencia:</strong> <span id="transfer-limit"></span>
+                    </div>
+                    <div class="account-detail-item">
+                        <strong>Estado:</strong> <span id="account-status"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert" id="transaction-alert"></div>
+            
+            <div class="transaction-buttons">
+                <button id="deposit-btn" class="btn btn-primary">Depositar</button>
+                <button id="withdraw-btn" class="btn btn-primary">Retirar</button>
+                <button id="transfer-btn" class="btn btn-primary">Transferir</button>
+                <button id="balance-btn" class="btn btn-primary">Consultar Saldo</button>
+                <button id="movements-btn" class="btn btn-primary">Ver Movimientos</button>
+                <button id="logout-btn" class="btn btn-danger">Cerrar Sesión</button>
+            </div>
+            
+            <!-- operaciones específicas -->
+            <div id="operation-section" style="display: none; margin-top: 20px;">
+                <div id="deposit-section">
+                    <div class="form-group">
+                        <label for="deposit-amount">Monto a depositar</label>
+                        <input type="number" id="deposit-amount" placeholder="Ingrese el monto">
+                    </div>
+                    <button id="confirm-deposit" class="btn btn-success">Confirmar Depósito</button>
+                </div>
+                
+                <div id="withdraw-section">
+                    <div class="form-group">
+                        <label for="withdraw-amount">Monto a retirar</label>
+                        <input type="number" id="withdraw-amount" placeholder="Ingrese el monto">
+                    </div>
+                    <button id="confirm-withdraw" class="btn btn-success">Confirmar Retiro</button>
+                </div>
+                
+                <div id="transfer-section">
+                    <div class="form-group">
+                        <label for="transfer-account">Número de cuenta destino</label>
+                        <input type="text" id="transfer-account" placeholder="Ingrese número de cuenta">
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-amount">Monto a transferir</label>
+                        <input type="number" id="transfer-amount" placeholder="Ingrese el monto">
+                    </div>
+                    <button id="confirm-transfer" class="btn btn-success">Confirmar Transferencia</button>
+                </div>
+                
+                <div id="movements-section">
+                    <h3>Historial de Movimientos</h3>
+                    <div class="transaction-history" id="movements-list">
+                    </div>
+                </div>
+                
+                
+                <button id="back-to-menu" class="btn btn-secondary" style="margin-top: 15px;">Volver al Menú</button>
+            </div>
+
+            <!-- Configuración- menú plegable -->
+            <div id="config-section" style="display: none; margin-top: 20px;">
+                <h3 id="config-title">Configuración</h3>
+                
+                <div id="change-password-section" class="config-subsection">
+                    <div class="form-group">
+                        <label for="current-password">Clave Actual</label>
+                        <input type="password" id="current-password" placeholder="Ingrese su clave actual">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Nueva Clave (4 dígitos)</label>
+                        <input type="password" id="new-password" placeholder="Ingrese nueva clave">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmar Nueva Clave</label>
+                        <input type="password" id="confirm-password" placeholder="Confirme nueva clave">
+                    </div>
+                    <button id="confirm-password-change" class="btn btn-success">Cambiar Clave</button>
+                </div>
+                
+                <div id="change-email-section" class="config-subsection">
+                    <div class="form-group">
+                        <label for="new-email">Nuevo Correo Electrónico</label>
+                        <input type="email" id="new-email" placeholder="Ingrese nuevo correo">
+                    </div>
+                    <button id="confirm-email-change" class="btn btn-success">Cambiar Correo</button>
+                </div>
+                
+                <div id="change-username-section" class="config-subsection">
+                    <div class="form-group">
+                        <label for="new-username">Nuevo Usuario</label>
+                        <input type="text" id="new-username" placeholder="Ingrese nuevo usuario">
+                    </div>
+                    <button id="confirm-username-change" class="btn btn-success">Cambiar Usuario</button>
+                </div>
+
+                <div id="change-phone-section" class="config-subsection">
+                    <div class="form-group">
+                        <label for="new-phone">Nuevo Teléfono</label>
+                        <input type="tel" id="new-phone" placeholder="Ingrese nuevo teléfono">
+                    </div>
+                    <button id="confirm-phone-change" class="btn btn-success">Actualizar Teléfono</button>
+                </div>
+
+                <div id="change-address-section" class="config-subsection">
+                    <div class="form-group">
+                        <label for="new-address">Nueva Dirección</label>
+                        <input type="text" id="new-address" placeholder="Ingrese nueva dirección">
+                    </div>
+                    <button id="confirm-address-change" class="btn btn-success">Actualizar Dirección</button>
+                </div>
+                
+                <button id="back-to-menu-from-config" class="btn btn-secondary" style="margin-top: 15px;">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="html/js/cajeroautom.js"></script>
+</body>
+</html>

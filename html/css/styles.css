@@ -1,0 +1,455 @@
+:root {
+    --primary-color: #2e7d32;
+    --secondary-color: #4caf50;
+    --accent-color: #8bc34a;
+    --light-color: #f5f5f5;
+    --dark-color: #333;
+    --beige-color: #f5f5dc;
+    --white-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    text-align: left;
+}
+
+.logo {
+    font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: var(--primary-color);
+    border-radius: 0 0 50% 50%;
+}
+
+/* Estilos del menú de perfil */
+.profile-menu {
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.user-info:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 20px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: white;
+    border-radius: 1px;
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 300px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+    margin-top: 10px;
+}
+
+.dropdown-menu.active {
+    display: block;
+}
+
+.menu-section {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-section h3 {
+    color: var(--dark-color);
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.menu-section ul {
+    list-style: none;
+}
+
+.menu-section ul li {
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: var(--dark-color);
+}
+
+.menu-section ul li:hover {
+    background-color: #f9f9f9;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin: 0 -10px;
+    border-radius: 4px;
+}
+
+.menu-section ul li:last-child {
+    border-bottom: none;
+}
+
+.menu-section ul li i {
+    margin-right: 10px;
+    color: var(--primary-color);
+    width: 16px;
+}
+
+.messages-section {
+    padding: 20px;
+}
+
+.messages-section h3 {
+    color: var(--dark-color);
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.messages-section p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.account-quick-info {
+    background-color: var(--beige-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.quick-info-item {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--dark-color);
+}
+
+.quick-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.screen {
+    padding: 30px;
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    background-color: var(--beige-color);
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-success {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-danger {
+    background-color: #d32f2f;
+    color: white;
+}
+
+.link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.transaction-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.account-info {
+    background-color: var(--beige-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.account-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.account-detail-item {
+    width: 48%;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: var(--light-color);
+    border-radius: 8px;
+    color: var(--dark-color);
+}
+
+.transaction-history {
+    margin-top: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: var(--beige-color);
+}
+
+.transaction-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    color: var(--dark-color);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.keypad-btn {
+    padding: 15px;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: var(--light-color);
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: var(--dark-color);
+}
+
+.keypad-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.keypad-display {
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 5px;
+    background-color: var(--beige-color);
+    margin-bottom: 10px;
+    color: var(--dark-color);
+}
+
+.config-subsection {
+    display: none;
+}
+
+.config-subsection.active {
+    display: block;
+}
+
+#config-title {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 576px) {
+    .container {
+        border-radius: 10px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .header-left {
+        text-align: center;
+    }
+    
+    .profile-menu {
+        width: 100%;
+    }
+    
+    .user-info {
+        justify-content: center;
+    }
+    
+    .dropdown-menu {
+        width: 100%;
+        right: 0;
+        left: 0;
+    }
+    
+    .transaction-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .account-detail-item {
+        width: 100%;
+    }
+    
+    .keypad {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .keypad-btn {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
